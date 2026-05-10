@@ -1,0 +1,16 @@
+from telegram import Bot
+import asyncio
+
+TOKEN = "8626428177:AAF9faT6DK0KZrwFzZ-QfSK4bEP5PL1hxFQ"
+CHAT_ID = "6087524887"
+
+async def main():
+
+    bot = Bot(token=TOKEN)
+
+    await bot.send_message(
+        chat_id=CHAT_ID,
+        text="🔥 BOT ONLINE NO RENDER!"
+    )
+
+asyncio.run(main())
