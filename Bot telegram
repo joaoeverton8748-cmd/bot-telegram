@@ -1,16 +1,31 @@
-from telegram import Bot
-import asyncio
+from telegram.ext import Application, MessageHandler, filters
+from telegram import Update
+from telegram.ext import ContextTypes
 
 TOKEN = "8626428177:AAF9faT6DK0KZrwFzZ-QfSK4bEP5PL1hxFQ"
-CHAT_ID = "6087524887"
 
-async def main():
+async def responder(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
-    bot = Bot(token=TOKEN)
+    texto = update.message.text.lower()
 
-    await bot.send_message(
-        chat_id=CHAT_ID,
-        text="🔥 BOT ONLINE NO RENDER!"
-    )
+    if "palpite" in texto:
 
-asyncio.run(main())
+        mensagem = """
+⚽ MELHORES PALPITES
+
+✅ Bahia x Cruzeiro — Mais de 1.5 gols
+✅ Flamengo x Grêmio — Flamengo vence
+✅ Palmeiras x Santos — Ambos marcam
+"""
+
+        await update.message.reply_text(mensagem)
+
+app = Application.builder().token(TOKEN).build()
+
+app.add_handler(
+    MessageHandler(filters.TEXT, responder)
+)
+
+print("Bot online")
+
+app.run_polling()
